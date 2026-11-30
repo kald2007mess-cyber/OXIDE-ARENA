@@ -8,12 +8,81 @@
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <main class="empty-screen" aria-label="الصفحة الرئيسية"></main>
+  <main class="empty-screen" aria-label="الصفحة الرئيسية">
+    <button class="admin-open" id="adminOpen" type="button" aria-label="إدارة المسابقة">⚙</button>
+  </main>
+
   <nav class="bottom-nav" aria-label="التنقل الرئيسي">
     <button class="nav-item active" type="button" aria-current="page">
-      <span aria-hidden="true">⌂</span>
-      <small>الرئيسية</small>
+      <span aria-hidden="true">⌂</span><small>الرئيسية</small>
     </button>
   </nav>
+
+  <section class="overlay" id="contestOverlay" aria-modal="true" role="dialog" aria-labelledby="contestTitle">
+    <article class="contest-card">
+      <button class="close" id="closeContest" type="button" aria-label="إغلاق">×</button>
+      <div class="eyebrow" id="contestState">مسابقة قادمة</div>
+      <h1 id="contestTitle">🏆 OXIDE ARENA</h1>
+      <p class="subtitle" id="contestSubtitle">استعد للمنافسة واجمع إعلاناتك!</p>
+      <div class="timer" id="contestTimer">05:00:00</div>
+      <div class="timer-label" id="timerLabel">الوقت المتبقي حتى بداية المسابقة</div>
+
+      <div class="podium">
+        <div class="player player-one">
+          <span class="place">TOP 1</span>
+          <div class="avatar avatar-one">1</div>
+          <strong>الفائز الأول</strong><b>+1000 🪙</b>
+        </div>
+        <div class="player player-two">
+          <span class="place">TOP 2</span>
+          <div class="avatar">2</div>
+          <strong>الفائز الثاني</strong><b>+750 🪙</b>
+        </div>
+        <div class="player player-three">
+          <span class="place">TOP 3</span>
+          <div class="avatar">3</div>
+          <strong>الفائز الثالث</strong><b>+500 🪙</b>
+        </div>
+      </div>
+
+      <div class="ranking-title">🏅 بقية الترتيب</div>
+      <div class="rank-list">
+        <div><span>4</span><strong>TOP 4</strong><b>+300 🪙</b></div>
+        <div><span>5</span><strong>TOP 5</strong><b>+200 🪙</b></div>
+        <div><span>6–9</span><strong>TOP 6–9</strong><b>+100 🪙 لكل لاعب</b></div>
+      </div>
+
+      <div class="your-rank">
+        <div class="your-rank-head"><strong>ترتيبك الحالي</strong><b id="yourPosition">—</b></div>
+        <div class="your-stats"><span>الإعلانات المكتملة</span><strong id="yourAds">0</strong></div>
+      </div>
+      <button class="watch-button" id="watchAds" type="button">▶ مشاهدة إعلانات</button>
+      <p class="footnote" id="contestFootnote">قبل البداية يمكنك الاستعداد. الإعلانات لا تُحتسب قبل بدء المنافسة.</p>
+    </article>
+  </section>
+
+  <section class="overlay admin-overlay" id="adminOverlay" aria-modal="true" role="dialog" aria-labelledby="adminTitle" hidden>
+    <article class="admin-card">
+      <button class="close" id="closeAdmin" type="button" aria-label="إغلاق">×</button>
+      <div class="eyebrow">لوحة التحكم</div>
+      <h2 id="adminTitle">🏆 إدارة المسابقات</h2>
+      <p class="admin-note">إعدادات تجريبية محفوظة في هذا المتصفح فقط.</p>
+      <label for="startDelay">موعد بداية المسابقة</label>
+      <select id="startDelay">
+        <option value="0">بدء المسابقة الآن</option>
+        <option value="1">بعد ساعة</option>
+        <option value="5" selected>بعد 5 ساعات</option>
+        <option value="12">بعد 12 ساعة</option>
+        <option value="24">بعد 24 ساعة</option>
+      </select>
+      <div class="admin-actions">
+        <button class="primary" id="scheduleContest" type="button">حفظ وبدء العد التنازلي</button>
+        <button class="secondary" id="stopContest" type="button">إيقاف / إلغاء المسابقة</button>
+      </div>
+      <div class="admin-status" id="adminStatus">لا توجد مسابقة مفعّلة.</div>
+      <p class="footnote">هذه الواجهة لا تنشئ مسابقة حقيقية على الخادم بعد. يلزم ربط قاعدة بيانات والتحقق من الإعلانات قبل احتساب النتائج أو صرف الجوائز.</p>
+    </article>
+  </section>
+  <script src="./app.js"></script>
 </body>
 </html>
