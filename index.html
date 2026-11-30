@@ -4,98 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090817">
-  <meta name="description" content="OXIDE ARENA — عالم المنافسة والتخصيص">
   <title>OXIDE ARENA</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="OXIDE ARENA">
-      <span class="brand-mark">O</span><span><b>OXIDE</b><small>ARENA</small></span>
-    </a>
-    <div class="top-actions">
-      <div class="wallet"><span class="coin">◈</span><strong id="coinBalance">2,450</strong><small>COINS</small></div>
-      <button class="avatar" aria-label="الملف الشخصي">A</button>
-    </div>
-  </header>
-
-  <main class="page">
-    <section class="welcome">
-      <div class="welcome-copy">
-        <span class="eyebrow"><i></i> ساحة OXIDE الرقمية</span>
-        <h1>أهلاً بك في<br><em>عالمك الخاص</em></h1>
-        <p>جهّز شخصيتك، اجمع معداتك، وكن مستعداً للتحدي القادم.</p>
-        <div class="welcome-actions">
-          <button class="primary-btn" data-open="duel">استكشف 1V1 <span>←</span></button>
-          <button class="quiet-btn" data-open="backpack">تخصيص الشخصية</button>
-        </div>
-      </div>
-      <div class="hero-scene" aria-label="شخصية OXIDE">
-        <div class="hero-orbit"></div><div class="hero-glow"></div>
-        <div class="fighter">
-          <div class="fighter-aura"></div>
-          <div class="fighter-head"><span class="eye eye-left"></span><span class="eye eye-right"></span></div>
-          <div class="fighter-neck"></div><div class="fighter-body"></div>
-          <div class="fighter-arm arm-left"></div><div class="fighter-arm arm-right"></div>
-          <div class="fighter-leg leg-left"></div><div class="fighter-leg leg-right"></div>
-        </div>
-        <span class="scene-label">IDLE / BREATHING</span>
-      </div>
-    </section>
-
-    <section class="quick-stats" aria-label="إحصائيات الحساب">
-      <article class="stat-card"><span class="stat-icon">✦</span><div><small>مستوى الحساب</small><strong>01 <i>ROOKIE</i></strong></div></article>
-      <article class="stat-card"><span class="stat-icon">⚡</span><div><small>نقاط النشاط</small><strong>860</strong></div></article>
-      <article class="stat-card"><span class="stat-icon">◷</span><div><small>التقدم اليومي</small><strong>2 <i>/ 5 مهام</i></strong></div></article>
-    </section>
-
-    <section class="section-heading">
-      <div><span class="eyebrow">YOUR SPACE</span><h2>مركز القيادة</h2></div>
-      <span class="live-pill"><i></i> النظام يعمل</span>
-    </section>
-
-    <section class="feature-grid">
-      <button class="feature-card feature-duel" data-open="duel">
-        <span class="feature-kicker">COMPETE</span><span class="feature-symbol">⚔</span>
-        <strong>مواجهات 1V1</strong><small>اختبر مهاراتك في ساحة التحدي</small><span class="card-arrow">←</span>
-      </button>
-      <button class="feature-card feature-gear" data-open="backpack">
-        <span class="feature-kicker">LOADOUT</span><span class="feature-symbol">🎒</span>
-        <strong>حقيبة المعدات</strong><small>الملابس والأسلحة في مكان واحد</small><span class="card-arrow">←</span>
-      </button>
-      <button class="feature-card feature-missions" data-open="missions">
-        <span class="feature-kicker">PROGRESS</span><span class="feature-symbol">◇</span>
-        <strong>المهام والمكافآت</strong><small>تابع تقدمك وافتح مكافآت جديدة</small><span class="card-arrow">←</span>
-      </button>
-    </section>
-
-    <section class="section-heading activity-heading">
-      <div><span class="eyebrow">RECENT ACTIVITY</span><h2>رحلتك مستمرة</h2></div>
-      <span class="muted">نظرة عامة</span>
-    </section>
-    <section class="progress-panel">
-      <div class="progress-copy"><div><strong>تقدمك نحو المكافأة اليومية</strong><small>أكمل المهام لفتح مكافأتك</small></div><b>2/5</b></div>
-      <div class="progress-track"><span style="width:40%"></span></div>
-      <div class="progress-foot"><span>تم إنجاز مهمتين</span><span>3 متبقية</span></div>
-    </section>
-  </main>
-
+  <main class="empty-screen" aria-label="الصفحة الرئيسية"></main>
   <nav class="bottom-nav" aria-label="التنقل الرئيسي">
-    <button class="nav-item active" data-tab="home"><span>⌂</span><small>الرئيسية</small></button>
-    <button class="nav-item" data-open="backpack"><span>🎒</span><small>الحقيبة</small></button>
-    <button class="nav-duel" data-open="duel"><span>⚔</span><small>1V1</small></button>
-    <button class="nav-item" data-open="missions"><span>◇</span><small>المهام</small></button>
-    <button class="nav-item" data-open="profile"><span>◉</span><small>حسابي</small></button>
+    <button class="nav-item active" type="button" aria-current="page">
+      <span aria-hidden="true">⌂</span>
+      <small>الرئيسية</small>
+    </button>
   </nav>
-
-  <div class="modal-backdrop" id="modalBackdrop" hidden>
-    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="modal-close" id="modalClose" aria-label="إغلاق">×</button>
-      <span class="eyebrow">OXIDE / ARENA</span><h2 id="modalTitle">الحقيبة</h2>
-      <div id="modalContent"></div>
-    </section>
-  </div>
-  <script src="./app.js"></script>
 </body>
 </html>
