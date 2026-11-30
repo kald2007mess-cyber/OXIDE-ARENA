@@ -43,7 +43,7 @@ function formatTime(ms){
   const h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s = sec%60;
   return [h,m,s].map(v=>String(v).padStart(2,"0")).join(":");
 }
-function showContest(){ overlay.hidden = false; }
+function showContest(){ overlay.hidden = !contest; }
 function closeContest(){ overlay.hidden = true; }
 $("closeContest").addEventListener("click",closeContest);
 $("watchAds").addEventListener("click",()=>{
