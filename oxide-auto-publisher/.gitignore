@@ -1,0 +1,6 @@
+.env
+*.zip
+*.apk
+*.apks
+__pycache__/
+*.log
