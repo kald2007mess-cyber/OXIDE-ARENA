@@ -1,6 +1,6 @@
 # Oxide Auto Publisher for Android
 
-Phone-side helper for checking and optionally uploading a complete, user-exported Oxide: Survival Island APK split set.
+Phone-side automation for detecting a Google Play OXIDE update, exporting the installed APK split set, and privately sending it to GAME PULSE for per-user Yoto delivery.
 
 ## Architecture
 The phone performs export and upload. GitHub stores source code only; GitHub Actions cannot access apps installed on your phone.
@@ -32,3 +32,18 @@ python oxide_publish.py --package-dir ~/storage/shared/OxideExports/current --se
 ```
 
 See `docs/AUTOMATION.md` before configuring Tasker or MacroDroid.
+
+## GAME PULSE automatic delivery
+
+The automatic update script now calls `oxide_ingest.py` after a verified export. The helper packages every APK split from the exported folder and sends it over HTTPS to the private GAME PULSE Worker. GAME PULSE then uploads a separate copy to each connected user's selected Yoto storage and publishes that user's download link to their registered channel(s).
+
+In `.env` (local phone only), set:
+
+```sh
+GAME_PULSE_URL=https://game-pulse.kald2007mess.workers.dev
+OXIDE_INGEST_SECRET=the-same-secret-configured-in-Cloudflare
+```
+
+Do not commit `.env`. The Worker must already have its R2 bucket, Queue, and secrets configured. A verified export that has not reached GAME PULSE is retried on the next macro run; successful versions are marked locally to avoid duplicate submissions.
+
+Optional: place release notes in `release_notes.txt` beside the scripts. If absent, GAME PULSE posts a generic update note. Google Play package export does not automatically provide a reliable changelog, so release notes are not inferred from APK files.
