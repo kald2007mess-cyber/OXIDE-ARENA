@@ -76,6 +76,7 @@ echo "Detected version: $VERSION"
 if [ -d "$DEST" ]; then
   if python "$PROJECT/oxide_publish.py" --package-dir "$DEST" --check; then
     echo "Version already exported and verified: $VERSION"
+    publish_to_game_pulse
     printf '%s | version=%s | VERIFIED | existing archive\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$VERSION" >> "$EXPORT/oxide_versions.log"
     exit 0
   fi
