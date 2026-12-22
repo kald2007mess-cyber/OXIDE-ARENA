@@ -42,7 +42,7 @@ publish_to_game_pulse() {
     return 1
   fi
   local version_name
-  version_name=$(adb shell dumpsys package "$PKG" | grep -m1 'versionName=' | sed 's/.*versionName=//' | tr -d '\\r')
+  version_name=$(adb shell dumpsys package "$PKG" | grep -m1 'versionName=' | sed 's/.*versionName=//' | tr -d '\r')
   [ -n "$version_name" ] || version_name="$VERSION"
   local notes_args=()
   if [ -f "$PROJECT/release_notes.txt" ]; then
