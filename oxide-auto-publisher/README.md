@@ -10,7 +10,7 @@ The phone performs export and upload. GitHub stores source code only; GitHub Act
 - Export using a Shizuku-compatible APK exporter that exports base.apk and every required split APK.
 - This project does not bypass Play Store protections, modify or resign the game, or access private app data.
 - Distribute APKs only if your written permission explicitly allows redistribution. Otherwise share the official beta Play link.
-- Telegram Bot API cloud document uploads have a 50 MB limit.
+- The legacy direct Telegram Bot API upload mode is limited by Telegram's file-size rules; automatic GAME PULSE delivery uses authenticated HTTPS chunk uploads instead.
 
 ## Termux
 ```sh
