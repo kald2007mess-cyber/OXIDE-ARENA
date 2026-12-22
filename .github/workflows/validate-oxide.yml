@@ -1,0 +1,20 @@
+name: Validate OXIDE automation
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Check shell syntax
+        run: bash -n oxide-auto-publisher/oxide_auto_update.sh
+      - name: Check Python syntax
+        run: |
+          python -m py_compile oxide-auto-publisher/oxide_ingest.py
+          python -m py_compile oxide-auto-publisher/oxide_publish.py
