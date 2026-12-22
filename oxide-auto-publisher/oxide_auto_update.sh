@@ -28,6 +28,31 @@ PKG="com.catsbit.oxidesurvivalisland"
 EXPORT="$HOME/storage/shared/OxideExports"
 PROJECT="$HOME/OXIDE-ARENA/oxide-auto-publisher"
 
+if [ -f "$PROJECT/.env" ]; then
+  set -a
+  . "$PROJECT/.env"
+  set +a
+fi
+
+publish_to_game_pulse() {
+  local marker="$EXPORT/.gamepulse_sent_$VERSION"
+  [ -f "$marker" ] && { echo "GAME PULSE already received version $VERSION"; return 0; }
+  if [ -z "${GAME_PULSE_URL:-}" ] || [ -z "${OXIDE_INGEST_SECRET:-}" ]; then
+    echo "ERROR: Set GAME_PULSE_URL and OXIDE_INGEST_SECRET in $PROJECT/.env"
+    return 1
+  fi
+  local version_name
+  version_name=$(adb shell dumpsys package "$PKG" | grep -m1 'versionName=' | sed 's/.*versionName=//' | tr -d '\\r')
+  [ -n "$version_name" ] || version_name="$VERSION"
+  local notes_args=()
+  if [ -f "$PROJECT/release_notes.txt" ]; then
+    notes_args=(--notes-file "$PROJECT/release_notes.txt")
+  fi
+  python "$PROJECT/oxide_ingest.py" "$DEST" --version "$version_name" "${notes_args[@]}"
+  touch "$marker"
+  echo "GAME PULSE accepted version $version_name"
+}
+
 echo "=== OXIDE AUTO UPDATE ==="
 
 adb start-server
@@ -76,4 +101,5 @@ mv "$TEMP" "$DEST"
 echo "SUCCESS: Version $VERSION exported and checked."
 echo "Folder: $DEST"
 printf '%s | version=%s | VERIFIED | new archive\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$VERSION" >> "$EXPORT/oxide_versions.log"
-termux-notification --title "OXIDE BETA" --content "New version $VERSION exported and verified successfully."
+publish_to_game_pulse
+termux-notification --title "OXIDE BETA" --content "New version $VERSION exported and sent to GAME PULSE."
