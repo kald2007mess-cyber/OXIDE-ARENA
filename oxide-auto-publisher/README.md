@@ -35,7 +35,7 @@ See `docs/AUTOMATION.md` before configuring Tasker or MacroDroid.
 
 ## GAME PULSE automatic delivery
 
-The automatic update script now calls `oxide_ingest.py` after a verified export. The helper packages every APK split from the exported folder and sends it over HTTPS to the private GAME PULSE Worker. GAME PULSE stores the package once in private Cloudflare R2 and publishes the same central download link to all enabled registered channels. No per-user Yoto upload is used.
+The automatic update script now calls `oxide_ingest.py` after a verified export. The helper packages every APK split from the exported folder and sends it over HTTPS to the private GAME PULSE Worker. GAME PULSE stages the package once in private Cloudflare R2, uploads it once to the administrator's central Yoto storage, and publishes the same Yoto download link to all enabled registered channels. No per-user Yoto upload is used.
 
 In `.env` (local phone only), set:
 
