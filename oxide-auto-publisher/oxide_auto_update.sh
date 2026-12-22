@@ -12,7 +12,7 @@ finish_script() {
     rmdir "$LOCK" 2>/dev/null || true
   fi
   if [ "$code" -ne 0 ]; then
-    termux-notification --title "OXIDE BETA - ERROR" --content "Update export failed. Check oxide_auto_update.log" 2>/dev/null || true
+    termux-notification --title "OXIDE BETA - ERROR" --content "Update export or GAME PULSE delivery failed. Check oxide_auto_update.log" 2>/dev/null || true
   fi
   exit "$code"
 }
